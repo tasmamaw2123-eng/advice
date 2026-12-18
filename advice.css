@@ -1,0 +1,799 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap');
+
+/* 1. Base Variables */
+:root {
+    --mau-blue: #003366;
+    --mau-gold: #ffb81c;
+    --mau-red: #ff4d2e;
+    --bg-gray: #f4f7fa;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.advice-root {
+    background-color: #e2e8f0;
+    background-size: cover; 
+    min-height: 100vh;
+    padding-bottom: 50px;
+    font-family: 'Inter', sans-serif;
+}
+
+/* 2. Layout Structure */
+.advice-layout {
+    display: flex;
+    max-width: 100%;
+    padding: 20px;
+    gap: 25px;
+    position: relative;
+    
+}
+
+/* 3. FIXED TITLE & DIVIDER (እንዳይንቀሳቀስ የተደረገ) */
+.text-section {
+    padding: 40px;
+    position: relative;
+}
+
+.text-section h1 {
+    font-family: 'Poppins', sans-serif;
+    color: var(--mau-blue);
+    font-size: 2.2rem;
+  
+    position: sticky; /* ከላይ ተጣብቆ እንዲቀር */
+    top: 0;
+    background: white;
+    z-index: 100;
+    padding: 15px 0;
+}
+
+.divider {
+    height: 4px;
+    width: 60px;
+    background: var(--mau-gold);
+    border-radius: 10px;
+    margin-bottom: 50px;
+    position: sticky; /* ከርዕሱ በታች ተጣብቆ እንዲቀር */
+    top: 75px;
+    z-index: 100;
+}
+
+/* 4. Language Switcher */
+.advice-layout .lang-switcher {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+    background: white;
+    padding: 6px;
+    border-radius: 50px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    z-index: 200;
+    margin-bottom: 50px;
+    margin-top: 30px;
+    position: fixed;
+}
+
+.lang-switcher button {
+    border: none;
+    background: transparent;
+    padding: 8px 16px;
+    border-radius: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.lang-switcher button.active {
+    background: var(--mau-blue);
+    color: white;
+}
+
+.lang-switcher img { width: 18px; height: 18px; border-radius: 50%; }
+
+/* 5. Sidebar Navigation (Icon Reveal) */
+.advice-nav {
+    flex: 0 0 70px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+}
+
+.nav-item {
+    background: white;
+    border: 1px solid #e2e8f0;
+    height: 55px;
+    width: 55px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: width 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.3s;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.nav-icon { min-width: 55px; display: flex; justify-content: center; color: var(--mau-blue); }
+.nav-title { opacity: 0; white-space: nowrap; font-weight: 600; padding-right: 20px; }
+
+.nav-item:hover { width: 280px; background: var(--mau-blue); color: white; }
+.nav-item:hover .nav-icon { color: var(--mau-gold); }
+.nav-item:hover .nav-title { opacity: 1; }
+.nav-item.active { background: var(--mau-blue); border-color: var(--mau-blue); }
+.nav-item.active .nav-icon { color: var(--mau-gold); }
+
+/* 6. Content Card */
+.advice-content { flex: 1; }
+.content-card {
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+/* 7. Video Section */
+.main-video { width: 100%; max-height: 500px; background: #000; }
+.video-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 15px;
+    background: #f8fafc;
+}
+.ctrl-btn {
+    background: var(--mau-gold) !important;
+    color: var(--mau-blue) !important;
+    font-weight: 700 !important;
+    padding: 8px 20px !important;
+    border-radius: 10px !important;
+    border: none;
+    cursor: pointer;
+}
+
+/* 8. REQUEST CHAT STYLING (Fixed/Solid UI) */
+.advice-chat-wrapper {
+    margin-top: 40px;
+    border: 2px solid #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+    height: 550px;
+    display: flex;
+    flex-direction: column;
+    background: white;
+}
+
+.advice-chat-header {
+    background: var(--mau-blue);
+    color: white;
+    padding: 15px 20px;
+    font-weight: bold;
+}
+
+.advice-chat-body {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background: #f1f5f9;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Bubbles */
+.advice-chat-msg-row { display: flex; flex-direction: column; }
+
+.advice-student-bubble {
+    align-self: flex-end;
+    background: var(--mau-blue);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 15px 15px 0 15px;
+    max-width: 80%;
+}
+
+.advice-admin-bubble {
+    align-self: flex-start;
+    background: white;
+    color: #333;
+    padding: 12px 16px;
+    border-radius: 15px 15px 15px 0;
+    max-width: 80%;
+    border: 1px solid #cbd5e1;
+}
+
+.advice-admin-label { color: var(--mau-gold); font-weight: bold; font-size: 0.7rem; display: block; }
+
+.advice-msg-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+/* Footer Input - እንዳይነቃነቅ */
+.advice-chat-footer {
+    padding: 15px;
+    background: white;
+    border-top: 2px solid #e2e8f0;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.advice-chat-input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    outline: none;
+}
+
+.advice-chat-btn {
+    background: var(--mau-gold);
+    color: var(--mau-blue);
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* 9. AI Advisor Trigger */
+.chat-trigger {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--mau-blue);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 50px;
+    border: 2px solid var(--mau-gold);
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+/* 1. የገጹ አጠቃላይ ዳራ (Root) */
+.advice-root {
+    background-color: #0f0f0f;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+/* 2. የይዘቱ መቀመጫ (Layout) */
+.advice-layout {
+    display: flex;
+    width: 100%; /* ሙሉ ስፋት */
+    max-width: 100%; /* ገደብ የሌለው */
+    margin: 0;
+    padding: 0; /* የውጭ ክፍተትን ማጥፋት */
+    position: relative;
+}
+
+/* 3. የጎን ማውጫው (Sidebar) */
+.advice-nav {
+    position: fixed;
+    left: 15px;
+    top: 100px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* 4. ዋናው የይዘት ክፍል (Main Content) */
+.advice-content {
+    flex: 1;
+    margin-left: 85px; /* ለማውጫው ብቻ ቦታ መተው */
+    padding: 0; /* ባዶ ቦታ እንዳይኖር */
+    width: calc(100% - 85px);
+}
+
+/* 5. የይዘቱ ካርድ (Content Card) */
+.content-card {
+    background: white;
+    width: 100%;
+    min-height: 100vh; /* ሙሉ ቁመት */
+    border-radius: 0; /* ጠርዞቹን ማጥፋት (ሙሉ እንዲሆን) */
+    box-shadow: none; /* ጥላውን ማጥፋት */
+    overflow: hidden;
+    margin: 0;
+}
+
+/* 6. የቪዲዮው ክፍል (Video Section) */
+.video-section {
+    width: 100%;
+    background: #000;
+    padding: 0;
+}
+
+.video-container {
+    width: 100%;
+    margin: 0;
+}
+
+.main-video {
+    width: 100%;
+    max-height: 80vh; /* ቪዲዮው በጣም ረጅም እንዳይሆን */
+    display: block;
+}
+
+/* 7. የጽሁፍ ክፍል (Text Section) */
+.text-section {
+    padding: 40px 60px; /* በጎን በኩል ብቻ ክፍተት መስጠት */
+    max-width: 1200px; /* ጽሁፉ በጣም እንዳይለጠጥ */
+    margin: 0 auto; /* መሃል ላይ እንዲሆን */
+}
+
+/* 8. ቋሚ ርዕስ (Sticky Title) */
+.text-section h1 {
+    position: sticky;
+    top: 0;
+    background: white;
+    padding: 20px 0;
+    z-index: 10;
+    margin: 0;
+}
+/* --- Floating Chat Container --- */
+.fixed-ai-chat {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* --- Chat Trigger Button (Floating Icon) --- */
+.chat-trigger {
+    background: linear-gradient(135deg, #1a237e, #3949ab);
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.chat-trigger:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+.chat-trigger i {
+    font-size: 1.2rem;
+}
+
+/* --- Chat Window --- */
+.chat-window {
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+    width: 380px;
+    height: 550px;
+    background: #fff;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+    animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Header --- */
+.chat-header {
+    background: #1a237e;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-info i {
+    font-size: 1.5rem;
+    background: rgba(255,255,255,0.2);
+    padding: 8px;
+    border-radius: 10px;
+}
+
+.close-chat {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    opacity: 0.8;
+}
+
+.close-chat:hover { opacity: 1; }
+
+/* --- Chat Body --- */
+.chat-body {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    scroll-behavior: smooth;
+}
+
+/* --- Message Bubbles --- */
+.msg-wrapper {
+    display: flex;
+    width: 100%;
+}
+
+.msg-wrapper.user { justify-content: flex-end; }
+.msg-wrapper.bot { justify-content: flex-start; }
+
+.msg {
+    max-width: 85%;
+    padding: 12px 16px;
+    border-radius: 15px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    position: relative;
+}
+
+.msg.user {
+    background: #1a237e;
+    color: white;
+    border-bottom-right-radius: 2px;
+}
+
+.msg.bot {
+    background: white;
+    color: #333;
+    border-bottom-left-radius: 2px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+/* --- Special Formatting for AI Response --- */
+.main-point-line {
+    background: rgba(255, 184, 28, 0.1);
+    padding: 8px;
+    border-radius: 8px;
+    border-left: 3px solid #ffb81c;
+}
+
+/* --- Message Actions (Copy/Listen) --- */
+.msg-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+    border-top: 1px solid rgba(0,0,0,0.05);
+    padding-top: 5px;
+}
+
+.msg-actions button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: #888;
+    transition: color 0.2s;
+}
+
+.msg.user .msg-actions button { color: rgba(255,255,255,0.6); }
+
+.msg-actions button:hover { color: #1a237e; }
+.msg.user .msg-actions button:hover { color: white; }
+.msg-actions button.active { color: #2ecc71 !important; }
+
+/* --- Footer & Input --- */
+.chat-footer {
+    padding: 15px;
+    background: white;
+    border-top: 1px solid #eee;
+    display: flex;
+    gap: 10px;
+}
+
+.chat-footer input {
+    flex: 1;
+    border: 1px solid #ddd;
+    padding: 10px 15px;
+    border-radius: 25px;
+    outline: none;
+    transition: border 0.3s;
+}
+
+.chat-footer input:focus {
+    border-color: #1a237e;
+}
+
+.send-btn {
+    background: #1a237e;
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+}
+
+.send-btn:hover { background: #3949ab; }
+.send-btn:disabled { background: #ccc; cursor: not-allowed; }
+
+/* --- Typing Indicator --- */
+.msg.typing {
+    font-style: italic;
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* --- Scrollbar Styling --- */
+.chat-body::-webkit-scrollbar {
+    width: 5px;
+}
+
+.chat-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.chat-body::-webkit-scrollbar-thumb {
+    background: #ddd;
+    border-radius: 10px;
+}
+
+/* --- Responsive for Mobile --- */
+@media (max-width: 450px) {
+    .chat-window {
+        width: calc(100vw - 40px);
+        height: calc(100vh - 120px);
+        right: -10px;
+    }
+}
+/* Sidebar Nav Styling */
+.advice-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+}
+
+.nav-group-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #94a3b8;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    color: #475569;
+    cursor: pointer;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.nav-item:hover {
+    background: #f1f5f9;
+    color: #1a237e;
+}
+
+.nav-item.active {
+    background: #eef2ff;
+    color: #1a237e;
+    font-weight: 600;
+    border-right: 4px solid #1a237e;
+}
+
+.nav-icon-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: #f8fafc;
+    border-radius: 8px;
+    color: #64748b;
+}
+
+.active .nav-icon-box {
+    background: #1a237e;
+    color: white;
+}
+
+.nav-title-text {
+    font-size: 0.95rem;
+    flex: 1;
+}
+
+/* My Request Button Styling */
+.special-nav-divider {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.my-req-btn {
+    background: #fff;
+    border: 1px dashed #cbd5e1;
+}
+
+.req-icon {
+    color: #2563eb !important;
+}
+
+.active.my-req-btn {
+    background: #2563eb;
+    color: white;
+    border-style: solid;
+}
+
+.active.my-req-btn .req-icon {
+    background: rgba(255,255,255,0.2);
+    color: white !important;
+}
+
+/* Main Titles */
+.section-main-title {
+    font-size: 1.8rem;
+    color: #1e293b;
+    margin-bottom: 25px;
+    font-weight: 800;
+    border-bottom: 3px solid #1a237e;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+/* Container Layout */
+.advice-main-container {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+.advice-content {
+    flex: 1;
+}
+
+/* Flex Layout for Video and Text */
+.media-info-flex {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.video-side {
+    flex: 1.4; /* ቪዲዮው ትንሽ እንዲሰፋ */
+}
+
+.info-side {
+    flex: 1; /* ጽሁፉ ከጎኑ እንዲሆን */
+    background: #ffffff;
+    padding: 10px;
+    max-height: 500px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Title Styling */
+.content-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #1a237e;
+    margin-bottom: 10px;
+    line-height: 1.2;
+}
+
+.title-divider {
+    width: 50px;
+    height: 4px;
+    background: #1a237e;
+    margin-bottom: 20px;
+    border-radius: 2px;
+}
+
+/* Scrollable Text Body */
+.content-body-scroll {
+    overflow-y: auto;
+    flex: 1;
+    padding-right: 10px;
+    margin-bottom: 15px;
+}
+
+.content-body-scroll::-webkit-scrollbar {
+    width: 4px;
+}
+
+.content-body-scroll::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 10px;
+}
+
+/* PDF Mini Card */
+.pdf-mini-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f8fafc;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.pdf-icon { color: #2563eb; }
+.pdf-name { font-size: 0.85rem; flex: 1; font-weight: 600; }
+.pdf-link {
+    color: #2563eb;
+    text-decoration: none;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Sidebar Nav (Updated) */
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    width: 100%;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-item.active {
+    background: #1a237e !important;
+    color: white !important;
+}
+
+.active .nav-icon-box {
+    background: rgba(255,255,255,0.2) !important;
+    color: white !important;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+    .media-info-flex {
+        flex-direction: column;
+    }
+    .video-side, .info-side {
+        width: 100%;
+    }
+}

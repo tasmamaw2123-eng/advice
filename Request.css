@@ -1,0 +1,308 @@
+.request-card-container {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    margin-top: 20px;
+    animation: fadeInUp 0.5s ease;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.request-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f1f5f9;
+}
+
+.header-icon { color: #2563eb; }
+.request-header h2 { font-size: 1.4rem; color: #1e293b; font-weight: 700; margin: 0; }
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+.input-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.field-icon {
+    position: absolute;
+    left: 12px;
+    color: #64748b;
+}
+
+.input-field input, .custom-select, .custom-textarea, .custom-date {
+    width: 100%;
+    padding: 12px 12px 12px 40px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.custom-select, .custom-textarea { padding-left: 12px; }
+
+.input-field input:focus, .custom-select:focus, .custom-textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+    outline: none;
+}
+
+/* Advisor Box */
+.advisor-status-box {
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-left: 5px solid #cbd5e1;
+    transition: 0.3s;
+}
+
+.advisor-status-box.found {
+    border-left-color: #2563eb;
+    background: #eff6ff;
+}
+
+.advisor-details p { margin: 5px 0; color: #1e293b; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; }
+.no-advisor-msg { font-size: 0.85rem; color: #64748b; margin: 0; }
+
+.custom-textarea { height: 100px; resize: none; margin-bottom: 15px; }
+
+.date-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* Submit Button */
+.submit-form-btn {
+    width: 100%;
+    padding: 14px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-form-btn:hover { background: #1d4ed8; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3); }
+.submit-form-btn:disabled { background: #94a3b8; cursor: not-allowed; transform: none; }
+
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* Mobile View */
+@media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+}
+/* --- ዋናው መያዣ (Main Container) --- */
+.request-card-container {
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e2e8f0;
+    margin-top: 25px;
+    animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- ራስጌ (Header) --- */
+.request-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f1f5f9;
+}
+
+.header-icon {
+    color: #1a237e;
+    width: 28px;
+    height: 28px;
+}
+
+.request-header h2 {
+    color: #1e293b;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* --- የግሪድ አቀማመጥ (Form Grid) --- */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+/* --- ግብዓቶች (Inputs & Icons) --- */
+.input-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.field-icon {
+    position: absolute;
+    left: 12px;
+    color: #64748b;
+    z-index: 1;
+}
+
+.input-field input, 
+.custom-select, 
+.custom-textarea, 
+.custom-date {
+    width: 100%;
+    padding: 12px 12px 12px 40px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    color: #334155;
+    transition: all 0.3s ease;
+    background: #fff;
+}
+
+.custom-select, .custom-textarea {
+    padding-left: 15px; /* አይኮን ለሌላቸው */
+}
+
+/* ተጠቃሚው መቀየር የማይችላቸው ሳጥኖች (Disabled/Read-only) */
+.disabled-field {
+    background-color: #f8fafc;
+    border-color: #e2e8f0;
+}
+
+.disabled-field input {
+    background-color: #f8fafc;
+    color: #64748b;
+    cursor: not-allowed;
+    font-weight: 500;
+}
+
+/* Focus Effects */
+.input-field input:focus, 
+.custom-select:focus, 
+.custom-textarea:focus {
+    border-color: #1a237e;
+    box-shadow: 0 0 0 4px rgba(26, 35, 126, 0.1);
+    outline: none;
+}
+
+/* --- አማካሪ መፈለጊያ ሳጥን (Advisor Status Box) --- */
+.advisor-status-box {
+    background: #f1f5f9;
+    border-radius: 12px;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border-left: 5px solid #cbd5e1;
+    transition: all 0.4s ease;
+}
+
+.advisor-status-box.found {
+    background: #eef2ff;
+    border-left-color: #1a237e;
+    transform: scale(1.01);
+}
+
+.advisor-details p {
+    margin: 5px 0;
+    color: #1e293b;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.no-advisor-msg {
+    color: #64748b;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* --- ጽሁፍ መጻፊያ (Textarea) --- */
+.custom-textarea {
+    height: 100px;
+    resize: none;
+    margin-bottom: 20px;
+}
+
+/* --- ቀንና ሰዓት (Date Picker) --- */
+.date-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+/* --- መላኪያ አዝራር (Submit Button) --- */
+.submit-form-btn {
+    width: 100%;
+    background: #1a237e;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.submit-form-btn:hover:not(:disabled) {
+    background: #283593;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(26, 35, 126, 0.3);
+}
+
+.submit-form-btn:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* --- Loading Spinner --- */
+.spin {
+    animation: rotate 1s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* --- ለሞባይል (Responsive) --- */
+@media (max-width: 600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .request-card-container {
+        padding: 20px;
+    }
+}

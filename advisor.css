@@ -1,0 +1,209 @@
+.advisor-dashboard-root {
+    display: flex;
+    height: calc(100vh - 70px);
+    background: #f0f2f5;
+}
+
+/* Sidebar */
+.advisor-sidebar {
+    width: 320px;
+    background: #1c2431;
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-title {
+    padding: 20px;
+    font-weight: bold;
+    background: #111827;
+    font-size: 1.1rem;
+}
+
+.request-item {
+    display: flex;
+    padding: 15px;
+    cursor: pointer;
+    border-bottom: 1px solid #2d3748;
+    transition: 0.3s;
+}
+
+.request-item:hover, .request-item.active { background: #2d3748; }
+
+.student-avatar {
+    width: 40px; height: 40px;
+    background: #4f46e5; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-right: 12px; font-weight: bold;
+}
+
+.student-meta .name { display: block; font-weight: 500; }
+.student-meta .status { font-size: 0.75rem; color: #a0aec0; }
+.request-item.Pending .status { color: #fbbf24; }
+.request-item.Responded .status { color: #34d399; }
+
+/* Main View */
+.advisor-main-view {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.chat-container {
+    width: 100%;
+    max-width: 800px;
+    background: white;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.chat-header {
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    display: flex; justify-content: space-between; align-items: center;
+}
+
+.cat-tag {
+    background: #eef2ff; color: #4f46e5;
+    padding: 4px 12px; border-radius: 20px; font-size: 0.8rem;
+}
+
+.chat-messages {
+    flex: 1; padding: 20px; overflow-y: auto;
+}
+
+.msg { margin-bottom: 25px; }
+.msg-label { font-size: 0.8rem; font-weight: bold; margin-bottom: 5px; color: #666; }
+.msg-bubble {
+    padding: 15px; border-radius: 12px; line-height: 1.5;
+}
+
+.student-msg .msg-bubble { background: #f3f4f6; color: #1f2937; }
+.my-msg .msg-bubble { background: #eef2ff; color: #1e3a8a; border: 1px solid #d1d5db; }
+
+.reply-section {
+    padding: 20px; border-top: 1px solid #eee;
+}
+
+.reply-section textarea {
+    width: 100%; height: 100px; padding: 15px;
+    border: 1px solid #ddd; border-radius: 8px; resize: none;
+    outline: none; transition: 0.3s;
+}
+
+.reply-section textarea:focus { border-color: #4f46e5; }
+
+.send-reply-btn {
+    width: 100%; margin-top: 10px;
+    background: #4f46e5; color: white;
+    padding: 12px; border: none; border-radius: 8px;
+    font-weight: bold; cursor: pointer; transition: 0.3s;
+}
+
+.send-reply-btn:hover { background: #4338ca; }
+
+.empty-state {
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; color: #64748b;
+}
+
+.icon-circle { font-size: 50px; margin-bottom: 10px; }
+/* Chat bubble logic */
+.msg-bubble {
+    padding: 12px 18px;
+    border-radius: 18px;
+    margin: 5px 0;
+    max-width: 75%;
+    position: relative;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+/* ተማሪው ሲልክ (በስተቀኝ) */
+.student {
+    align-self: flex-end;
+    background: #1a237e;
+    color: white;
+    border-bottom-right-radius: 2px;
+}
+
+/* መምህሩ ሲልክ (በስተግራ) */
+.advisor {
+    align-self: flex-start;
+    background: #f1f5f9;
+    color: #1e293b;
+    border: 1px solid #e2e8f0;
+    border-bottom-left-radius: 2px;
+}
+
+/* Original Question Box */
+.original-request, .original-q {
+    background: #fff8e1;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 1px dashed #ffc107;
+    font-style: italic;
+}
+
+.chat-bg {
+    background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+    background-color: #e5e7eb;
+}
+.chat-input {
+    padding: 20px;
+    background: white;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    gap: 10px;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 12px 18px;
+    border: 1px solid #cbd5e1;
+    border-radius: 25px;
+    outline: none;
+    transition: border 0.3s;
+}
+
+.chat-input input:focus {
+    border-color: #1a237e;
+}
+
+.chat-input button {
+    background-color: #1a237e;
+    color: white;
+    border: none;
+    padding: 0 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.chat-input button:hover {
+    background-color: #283593;
+}
+
+/* --- ባዶ በሚሆንበት ጊዜ --- */
+.placeholder-pill {
+    margin: auto;
+    background: rgba(0, 0, 0, 0.4);
+    color: white;
+    padding: 10px 25px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+/* Scrollbar ማሳመሪያ */
+.chat-messages::-webkit-scrollbar, .student-list::-webkit-scrollbar {
+    width: 6px;
+}
+.chat-messages::-webkit-scrollbar-thumb, .student-list::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
